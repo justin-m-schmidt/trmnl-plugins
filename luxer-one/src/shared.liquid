@@ -56,8 +56,9 @@
 {% endtemplate %}
 
 {% template lx_people %}
+{% assign c = cls | default: "title title--small lg:title--xlarge" %}
 <div class="flex flex--row flex--wrap {% if align == "left" %}flex--left{% else %}flex--center-x{% endif %} gap--[16px]">
-  {% for q in people %}<span class="label{% if small %} label--small{% endif %} lg:label--large"><span>{{ q.name }}&nbsp;<span class="text--bold">{% if q.note %}· {{ q.note }}{% else %}{{ q.count }}{% endif %}</span></span></span>{% endfor %}
+  {% for q in people %}<span class="{{ c }}">{{ q.name }}&nbsp;<b>{% if q.note %}· {{ q.note }}{% else %}{{ q.count }}{% endif %}</b></span>{% endfor %}
 </div>
 {% endtemplate %}
 
