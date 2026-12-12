@@ -9,7 +9,7 @@
   <span class="value lg:value--xlarge">All picked up</span>
   <span class="label lg:label--large text--center">No packages waiting in your {% if multi %}lockers{% else %}locker{% endif %}</span>
   {% if picked_total and picked_total > 0 %}<span class="label label--outline lg:label--large"><span><span class="text--bold">{{ picked_total }}{% if picked_more %}+{% endif %}</span> picked up so far</span></span>{% endif %}
-  {% if notice and notice != "" %}{% render "lx_people", people: people, small: true %}{% endif %}
+  {% if notice and notice != "" %}{% render "lx_people", people: people, cls: "title lg:title--xxlarge" %}{% endif %}
 </div>
 {% else %}
 <div class="layout layout--col layout--stretch-x layout--top gap--[8px]">
@@ -19,8 +19,8 @@
       {% render "lx_package", size: box %}
       <span class="value {% if qr %}value--xlarge lg:value--xxxlarge{% else %}value--xxxlarge lg:value--giga{% endif %}">{{ count }}</span>
     </div>
-    <span class="label lg:label--large text--bold">{{ noun | capitalize }} to pick up</span>
-    {% if multi %}{% render "lx_people", people: people, small: true %}{% endif %}
+    <span class="title title--large lg:value--small lg:portrait:value--base text--center">{{ noun | capitalize }} to pick up</span>
+    {% if multi %}{% render "lx_people", people: people, cls: "title lg:title--xxlarge" %}{% endif %}
   </div>
   <div class="border--h-black w--full"></div>
   <div class="w--full">
