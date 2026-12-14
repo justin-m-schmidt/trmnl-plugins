@@ -15,12 +15,12 @@
 {% else %}
 <div class="layout layout--col layout--stretch-x">
   <div class="flex flex--row flex--center-y lg:portrait:flex--wrap gap--[18px] w--full">
-    <div class="flex flex--col flex--center-x gap--[4px] {% if qr %}w--[26cqw]{% else %}w--[34cqw]{% endif %} flex-none">
+    <div class="flex flex--col flex--center-x gap--[4px] {% if qr %}w--[26cqw] lg:portrait:w--[34cqw]{% else %}w--[34cqw]{% endif %} flex-none">
       <div class="flex flex--row flex--center-y gap--[12px]">
         {% if xl %}{% render "lx_package", size: 150 %}{% else %}{% render "lx_package", size: 96 %}{% endif %}
         <span class="value value--xxlarge lg:value--mega">{{ count }}</span>
       </div>
-      <span class="title lg:title--xxlarge text--center">{{ noun | capitalize }} to pick up</span>
+      <span class="title lg:title--xxlarge lg:portrait:title--large text--center">{{ noun | capitalize }} to pick up</span>
       {% if multi %}{% render "lx_people", people: people, cls: "title title--small lg:title--xlarge" %}{% endif %}
     </div>
     <div class="border--v-black stretch-y"></div>
